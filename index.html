@@ -61,7 +61,7 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <!-- XP Bar -->
         <div class="flex items-center gap-2 bg-slate-900/70 px-3 py-1.5 rounded-xl border border-slate-700/60">
           <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
@@ -82,6 +82,12 @@
           <span id="streakNum" class="text-sm font-bold text-white">0</span>
         </div>
 
+        <!-- Formula Reference Button -->
+        <button id="formulasBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-slate-200 hover:border-cyan-400 text-xs font-semibold transition-colors" title="Formulas & Worked Examples">
+          <i data-lucide="book-open" class="w-4 h-4 text-cyan-400"></i>
+          <span class="hidden sm:inline">Notes</span>
+        </button>
+
         <!-- Sound Toggle -->
         <button id="soundToggleBtn" type="button" class="p-2 rounded-xl bg-slate-900/70 border border-slate-700/60 text-slate-300 hover:text-white hover:border-indigo-400 transition-colors" title="Toggle Sound">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
@@ -91,7 +97,7 @@
         <button id="badgesBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-slate-200 hover:border-indigo-400 text-xs font-semibold transition-colors">
           <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
           <span class="hidden sm:inline">Badges</span>
-          <span id="badgeCount" class="bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-md text-[11px]">0/5</span>
+          <span id="badgeCount" class="bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-md text-[11px]">0/6</span>
         </button>
       </div>
     </header>
@@ -107,7 +113,7 @@
             </span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-1">Choose Your Next Quest</h2>
             <p class="text-sm text-slate-300 max-w-xl">
-              Master linear equations step by step. Earn XP, build combos, and unlock all 5 explorer badges!
+              Master linear equations step by step—including Point-Slope, Two Points, Intercepts, and Parallel/Perpendicular lines!
             </p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -120,7 +126,7 @@
       </section>
 
       <!-- Practice vs Challenge Toggle -->
-      <div class="flex items-center justify-between px-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Quest Worlds</h3>
         <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-300 bg-slate-900/60 px-3 py-1.5 rounded-xl border border-slate-700/60">
           <input id="practiceModeCheckbox" type="checkbox" class="accent-indigo-500 w-3.5 h-3.5 rounded" />
@@ -128,7 +134,7 @@
         </label>
       </div>
 
-      <!-- 4 Worlds Grid -->
+      <!-- 5 Worlds Grid -->
       <section id="worldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Populated by JS -->
       </section>
@@ -155,17 +161,31 @@
 
       <!-- Question Card -->
       <div id="questionCard" class="glass-card rounded-2xl p-5 sm:p-7 shadow-xl">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-3 gap-2">
           <span id="promptLabel" class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Solve for x</span>
-          <button id="hintBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25 transition-colors">
-            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Hint
-          </button>
+          <div class="flex items-center gap-2">
+            <button id="arenaNotesBtn" type="button" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-500/25 transition-colors">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Formulas
+            </button>
+            <button id="hintBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25 transition-colors">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Hint
+            </button>
+          </div>
         </div>
 
         <!-- Algebraic Equation Display (Worlds 1-3 & Blitz) -->
         <div id="algebraDisplay" class="py-5 text-center">
-          <div id="equationText" class="font-mono-math text-3xl sm:text-4xl font-bold text-white tracking-tight">2x + 5 = 13</div>
+          <div id="equationText" class="font-mono-math text-2xl sm:text-4xl font-bold text-white tracking-tight">2x + 5 = 13</div>
           <p id="stepTrackerText" class="text-xs text-slate-400 mt-2 hidden"></p>
+        </div>
+
+        <!-- Writing Linear Equations Display (World 5) -->
+        <div id="writingDisplay" class="hidden py-3 space-y-3">
+          <div id="writingPromptBox" class="bg-slate-900/70 rounded-xl p-4 sm:p-5 border border-slate-700/60 text-center">
+            <span id="writingTag" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 mb-2">Point-Slope</span>
+            <p id="writingQuestionText" class="text-base sm:text-lg font-semibold text-white leading-relaxed"></p>
+            <p id="writingMathGiven" class="font-mono-math text-xl sm:text-2xl font-bold text-indigo-300 mt-2"></p>
+          </div>
         </div>
 
         <!-- Graphing Display (World 4) -->
@@ -234,12 +254,47 @@
         </div>
 
         <!-- Answer Submission Row -->
-        <form id="answerForm" class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div id="algebraInputWrap" class="flex-1 flex items-center gap-2 bg-slate-900/90 border border-slate-600 focus-within:border-indigo-400 rounded-xl px-4 py-2.5">
-            <span class="font-mono-math text-lg font-bold text-indigo-300">x =</span>
-            <input id="answerInput" type="number" step="any" placeholder="Type your answer..." class="w-full bg-transparent text-white font-mono-math text-lg font-bold focus:outline-none" autocomplete="off" />
+        <form id="answerForm" class="mt-4 space-y-3">
+          <!-- Single value input (Worlds 1-3, Blitz, or single-number World 5) -->
+          <div id="algebraInputWrap" class="flex items-center gap-2 bg-slate-900/90 border border-slate-600 focus-within:border-indigo-400 rounded-xl px-4 py-2.5">
+            <span id="singleInputPrefix" class="font-mono-math text-lg font-bold text-indigo-300">x =</span>
+            <input id="answerInput" type="text" placeholder="Type your answer (e.g. 4 or -3/4)..." class="w-full bg-transparent text-white font-mono-math text-lg font-bold focus:outline-none" autocomplete="off" />
           </div>
-          <button id="submitBtn" type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+
+          <!-- Slope-Intercept Builder (y = [m]x + [b]) -->
+          <div id="slopeInterceptInputWrap" class="hidden bg-slate-900/90 border border-slate-600 rounded-xl p-3.5 space-y-2">
+            <p class="text-xs text-slate-400">Enter slope <span class="font-mono-math text-cyan-300">m</span> and y-intercept <span class="font-mono-math text-amber-300">b</span> (integers or fractions like <span class="font-mono-math text-slate-200">1/2</span> or <span class="font-mono-math text-slate-200">-3/4</span>):</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 font-mono-math text-lg sm:text-xl font-bold">
+              <span class="text-white">y =</span>
+              <input id="siSlopeInput" type="text" placeholder="m" class="w-20 sm:w-24 text-center bg-slate-800 border border-slate-600 focus:border-cyan-400 rounded-lg px-2 py-1.5 text-cyan-300 focus:outline-none" autocomplete="off" />
+              <span class="text-white">x +</span>
+              <input id="siInterceptInput" type="text" placeholder="b" class="w-20 sm:w-24 text-center bg-slate-800 border border-slate-600 focus:border-amber-400 rounded-lg px-2 py-1.5 text-amber-300 focus:outline-none" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Intercepts Pair Builder -->
+          <div id="interceptPairWrap" class="hidden bg-slate-900/90 border border-slate-600 rounded-xl p-3.5 space-y-2">
+            <p class="text-xs text-slate-400">Enter the x-coordinate of the x-intercept and y-coordinate of the y-intercept:</p>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-mono-math text-base sm:text-lg font-bold">
+              <div class="flex items-center gap-1.5">
+                <span class="text-cyan-300">x-int: (</span>
+                <input id="xIntInput" type="text" placeholder="x" class="w-16 text-center bg-slate-800 border border-slate-600 focus:border-cyan-400 rounded-lg px-2 py-1 text-white focus:outline-none" autocomplete="off" />
+                <span class="text-cyan-300">, 0)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-amber-300">y-int: (0,</span>
+                <input id="yIntInput" type="text" placeholder="y" class="w-16 text-center bg-slate-800 border border-slate-600 focus:border-amber-400 rounded-lg px-2 py-1 text-white focus:outline-none" autocomplete="off" />
+                <span class="text-amber-300">)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multiple Choice Options (Parallel/Perp/Neither, Vertical/Horizontal) -->
+          <div id="mcOptionsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <button id="submitBtn" type="submit" class="w-full px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
             Check Answer
           </button>
         </form>
@@ -309,6 +364,46 @@
         <div class="pt-2 border-t border-slate-700/60 flex justify-between items-center text-xs text-slate-400">
           <span>Progress saves automatically</span>
           <button id="resetProgressBtn" type="button" class="text-rose-400 hover:text-rose-300 font-semibold">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULAS & WORKED EXAMPLES MODAL -->
+    <div id="formulasModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="glass-card rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
+        <div class="flex items-center justify-between shrink-0">
+          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="book-open" class="w-5 h-5 text-cyan-400"></i> Unit 2 Study Notes & Examples
+          </h3>
+          <button id="closeFormulasBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="space-y-3 overflow-y-auto pr-1 text-xs sm:text-sm text-slate-200">
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+            <p class="font-bold text-cyan-300">1. Point-Slope Formula → Slope-Intercept</p>
+            <p class="font-mono-math text-white">y − y₁ = m(x − x₁)  →  y = mx + b</p>
+            <p class="text-slate-400">Example: Point (2, 4), slope = 1/2 → y − 4 = 1/2(x − 2) → y − 4 = 1/2x − 1 → <span class="text-emerald-300 font-mono-math">y = 1/2x + 3</span></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+            <p class="font-bold text-indigo-300">2. Given Two Points</p>
+            <p class="font-mono-math text-white">m = (y₂ − y₁) / (x₂ − x₁)</p>
+            <p class="text-slate-400">Example: (−3, 7) and (1, −1) → m = (−1 − 7)/(1 − (−3)) = −8/4 = −2 → y − 7 = −2(x + 3) → <span class="text-emerald-300 font-mono-math">y = −2x + 1</span></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+            <p class="font-bold text-purple-300">3. Horizontal & Vertical Lines</p>
+            <p class="text-slate-400">• Horizontal (m = 0, same y): <span class="font-mono-math text-white">y = #</span> (e.g., (5, −4) & (7, −4) → <span class="text-emerald-300 font-mono-math">y = −4</span>)</p>
+            <p class="text-slate-400">• Vertical (undefined slope, same x): <span class="font-mono-math text-white">x = #</span> (e.g., (2, 4) & (2, 7) → <span class="text-emerald-300 font-mono-math">x = 2</span>)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+            <p class="font-bold text-amber-300">4. Parallel & Perpendicular Lines</p>
+            <p class="text-slate-400">• <span class="text-white font-semibold">Parallel:</span> Same slope (<span class="font-mono-math text-white">m₁ = m₂</span>)</p>
+            <p class="text-slate-400">• <span class="text-white font-semibold">Perpendicular:</span> Opposite reciprocal slopes (<span class="font-mono-math text-white">m₁ · m₂ = −1</span>), or one horizontal + one vertical!</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+            <p class="font-bold text-emerald-300">5. Finding x- and y-Intercepts</p>
+            <p class="text-slate-400">Set <span class="font-mono-math text-white">y = 0</span> for x-intercept, and <span class="font-mono-math text-white">x = 0</span> for y-intercept. Example: 5y − 3x = 30 → <span class="text-emerald-300 font-mono-math">(−10, 0)</span> and <span class="text-emerald-300 font-mono-math">(0, 6)</span></p>
+          </div>
         </div>
       </div>
     </div>
@@ -409,6 +504,17 @@
         color: 'from-emerald-500 to-teal-600',
         badgeId: 'b_w4',
         questionsCount: 5
+      },
+      {
+        id: 'w5',
+        num: 5,
+        title: 'Writing Linear Equations',
+        subtitle: 'Point-slope, 2 points, intercepts, parallel & perpendicular',
+        example: 'y − y₁ = m(x − x₁)',
+        color: 'from-cyan-500 to-blue-600',
+        badgeId: 'b_w5',
+        questionsCount: 8,
+        isNew: true
       }
     ];
 
@@ -417,6 +523,7 @@
       { id: 'b_w2', name: 'Temple Tactician', desc: 'Complete World 2: Two-Step Temple', icon: 'compass' },
       { id: 'b_w3', name: 'Balance Master', desc: 'Complete World 3: Distribute & Conquer', icon: 'scale' },
       { id: 'b_w4', name: 'Slope Summit', desc: 'Complete World 4: Slope-Intercept Peak', icon: 'trending-up' },
+      { id: 'b_w5', name: 'Line Architect', desc: 'Complete World 5: Writing Linear Equations', icon: 'pen-tool' },
       { id: 'b_streak', name: 'Hot Streak!', desc: 'Get 5 correct answers in a row', icon: 'flame' }
     ];
 
@@ -425,6 +532,7 @@
       'Equation Explorer',
       'Variable Whisperer',
       'Slope Strategist',
+      'Line Architect',
       'Algebra Champion'
     ];
 
@@ -465,14 +573,31 @@
       attemptedCount: 0,
       xpEarned: 0,
       answeredCurrent: false,
+      selectedMcOption: null,
       timerId: null,
       timeLeft: 60,
       scratch: null
     };
 
-    // --- Math Question Generators ---
+    // --- Math Helpers & Fraction Parser ---
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+    function parseFractionOrNum(str) {
+      if (typeof str !== 'string') return NaN;
+      const clean = str.trim().replace(/\s+/g, '');
+      if (!clean) return NaN;
+      if (clean.includes('/')) {
+        const parts = clean.split('/');
+        if (parts.length !== 2) return NaN;
+        const num = Number(parts[0]);
+        const den = Number(parts[1]);
+        if (Number.isNaN(num) || Number.isNaN(den) || den === 0) return NaN;
+        return num / den;
+      }
+      return Number(clean);
+    }
 
     function fmtTerm(coeff, isFirst = false) {
       if (coeff === 0) return '';
@@ -594,6 +719,212 @@
       };
     }
 
+    // --- World 5: Writing Linear Equations (Worksheet-aligned) ---
+    const WORLD5_BANK = [
+      // Point-Slope -> Slope-Intercept
+      {
+        type: 'slope_intercept',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(4, 1);  slope = 2',
+        m: 2,
+        b: -7,
+        answerDesc: 'y = 2x - 7',
+        hint: 'Use y - 1 = 2(x - 4). Distribute 2 to get y - 1 = 2x - 8, then add 1 to both sides.'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(2, 4);  slope = 1/2',
+        m: 0.5,
+        b: 3,
+        answerDesc: 'y = (1/2)x + 3',
+        hint: 'Use y - 4 = (1/2)(x - 2). Distribute 1/2 to get y - 4 = (1/2)x - 1, then add 4 to both sides.'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(-8, -1);  slope = -3/4',
+        m: -0.75,
+        b: -7,
+        answerDesc: 'y = (-3/4)x - 7',
+        hint: 'Use y + 1 = (-3/4)(x + 8). Since (-3/4)·8 = -6, you get y + 1 = (-3/4)x - 6. Subtract 1.'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(4, -3);  slope = -1',
+        m: -1,
+        b: 1,
+        answerDesc: 'y = -x + 1',
+        hint: 'Use y + 3 = -1(x - 4) → y + 3 = -x + 4 → subtract 3 from both sides.'
+      },
+      // Two Points -> Slope-Intercept
+      {
+        type: 'slope_intercept',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(-3, 7)  and  (1, -1)',
+        m: -2,
+        b: 1,
+        answerDesc: 'y = -2x + 1',
+        hint: 'm = (-1 - 7) / (1 - (-3)) = -8 / 4 = -2. Then plug (1, -1) into y - y₁ = m(x - x₁).'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(2, -1)  and  (4, -6)',
+        m: -2.5,
+        b: 4,
+        answerDesc: 'y = (-5/2)x + 4',
+        hint: 'm = (-6 - (-1)) / (4 - 2) = -5/2. Then y + 1 = (-5/2)(x - 2) → y + 1 = (-5/2)x + 5.'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(-8, 1)  and  (0, -5)',
+        m: -0.75,
+        b: -5,
+        answerDesc: 'y = (-3/4)x - 5',
+        hint: 'Notice (0, -5) is already the y-intercept b = -5! Find m = (-5 - 1)/(0 - (-8)) = -6/8 = -3/4.'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(-3, -8)  and  (2, 7)',
+        m: 3,
+        b: 1,
+        answerDesc: 'y = 3x + 1',
+        hint: 'm = (7 - (-8)) / (2 - (-3)) = 15 / 5 = 3. Then y - 7 = 3(x - 2).'
+      },
+      // Horizontal & Vertical Lines
+      {
+        type: 'mc',
+        tag: 'Horizontal & Vertical',
+        prompt: 'Write the equation of the line passing through these two points:',
+        given: '(2, 4)  and  (2, 7)',
+        options: ['x = 2', 'y = 2', 'x = 4', 'y = 7'],
+        answer: 'x = 2',
+        hint: 'Both points have the same x-coordinate (2), so the line is vertical: x = #.'
+      },
+      {
+        type: 'mc',
+        tag: 'Horizontal & Vertical',
+        prompt: 'Write the equation of the line passing through these two points:',
+        given: '(5, -4)  and  (7, -4)',
+        options: ['y = -4', 'x = -4', 'y = 5', 'x = 7'],
+        answer: 'y = -4',
+        hint: 'Both points have the same y-coordinate (-4), so the line is horizontal: y = #.'
+      },
+      // Intercepts
+      {
+        type: 'intercept_pair',
+        tag: 'x- and y-Intercepts',
+        prompt: 'Algebraically find the x-intercept and y-intercept of the line:',
+        given: '5y - 3x = 30',
+        xInt: -10,
+        yInt: 6,
+        answerDesc: 'x-int: (-10, 0), y-int: (0, 6)',
+        hint: 'Set y = 0 → -3x = 30 → x = -10. Set x = 0 → 5y = 30 → y = 6.'
+      },
+      // Parallel & Perpendicular
+      {
+        type: 'slope_intercept',
+        tag: 'Parallel Lines',
+        prompt: 'Write the equation of the line passing through (5, 3) and parallel to:',
+        given: '12y - 9x = 24',
+        m: 0.75,
+        b: -0.75,
+        answerDesc: 'y = (3/4)x - 3/4',
+        hint: 'Solve 12y = 9x + 24 for y → y = (3/4)x + 2. Parallel lines keep m = 3/4. Plug in (5, 3)!'
+      },
+      {
+        type: 'mc',
+        tag: 'Parallel vs Perpendicular',
+        prompt: 'Determine if the lines passing through the given points are parallel, perpendicular, or neither:',
+        given: 'Line 1: (7, 3) & (1, 3)   |   Line 2: (5, 2) & (5, -3)',
+        options: ['Perpendicular', 'Parallel', 'Neither', 'Same Line'],
+        answer: 'Perpendicular',
+        hint: 'Line 1 has slope 0 (horizontal) and Line 2 has undefined slope (vertical). Horizontal and vertical lines are perpendicular!'
+      },
+      {
+        type: 'mc',
+        tag: 'Parallel vs Perpendicular',
+        prompt: 'Determine whether these two lines are parallel, perpendicular, or neither:',
+        given: '7x - 5y = 16.3   and   -5 + 7y = 5x',
+        options: ['Neither', 'Parallel', 'Perpendicular', 'Same Line'],
+        answer: 'Neither',
+        hint: 'First line: m = 7/5. Second line: 7y = 5x + 5 → m = 5/7. They are reciprocals, but NOT opposite signs!'
+      },
+      {
+        type: 'single_num',
+        tag: 'Parallel Challenge',
+        prefix: 'k =',
+        prompt: 'Find the value of k so that the two lines are parallel:',
+        given: '2(y - 7) = -3x   and   (5/6)(y - kx) = -5/4',
+        answer: -1.5,
+        answerDesc: 'k = -3/2',
+        hint: 'First line: y = (-3/2)x + 7 (m = -3/2). Second line: y - kx = -3/2 → y = kx - 3/2. Match slopes: k = -3/2!'
+      },
+      // Word Problems & Collinear
+      {
+        type: 'slope_intercept',
+        tag: 'Real-World Linear Model',
+        prompt: 'A boat rental charges a $20 transportation fee plus $15 each hour. Write the cost equation (y = mx + b) for x hours:',
+        given: 'Fee = $20,  Rate = $15/hr',
+        m: 15,
+        b: 20,
+        answerDesc: 'y = 15x + 20',
+        hint: 'The hourly rate ($15) is the slope m, and the one-time fee ($20) is the y-intercept b.'
+      },
+      {
+        type: 'slope_intercept',
+        tag: 'Temperature Model',
+        prompt: 'Write the linear equation for Fahrenheit (y) in terms of Celsius (x) using these two recorded points:',
+        given: '(-5, 23)  and  (25, 77)',
+        m: 1.8,
+        b: 32,
+        answerDesc: 'y = (9/5)x + 32',
+        hint: 'm = (77 - 23) / (25 - (-5)) = 54/30 = 9/5. Then plug (25, 77) in: 77 = (9/5)(25) + b → 77 = 45 + b.'
+      },
+      {
+        type: 'single_num',
+        tag: 'Collinear Points',
+        prefix: 'y =',
+        prompt: 'Find the value of y such that all three points lie on the same line:',
+        given: 'A(-15, 0),  B(5, 5),  C(3, y)',
+        answer: 4.5,
+        answerDesc: 'y = 9/2 (or 4.5)',
+        hint: 'Find slope AB = (5 - 0)/(5 - (-15)) = 5/20 = 1/4. Set slope BC = (y - 5)/(3 - 5) = 1/4 and solve!'
+      }
+    ];
+
+    function genPointSlopeRandom() {
+      const mDen = pick([1, 2, 3, 4]);
+      const mNum = pick([-3, -2, -1, 1, 2, 3]);
+      const m = mNum / mDen;
+      const x1 = mDen * randInt(-3, 3);
+      const b = randInt(-6, 6);
+      const y1 = m * x1 + b;
+      const mStr = mDen === 1 ? `${mNum}` : `${mNum}/${mDen}`;
+      return {
+        type: 'slope_intercept',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: `(${x1}, ${y1});  slope = ${mStr}`,
+        m,
+        b,
+        answerDesc: `y = (${mStr})x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}`,
+        hint: `Use y - (${y1}) = (${mStr})(x - (${x1})), distribute, and solve for y.`
+      };
+    }
+
     function buildQuestionSet(mode) {
       const list = [];
       if (mode === 'w1') {
@@ -604,6 +935,10 @@
         for (let i = 0; i < 6; i++) list.push(genAdvanced());
       } else if (mode === 'w4') {
         for (let i = 0; i < 5; i++) list.push(genGraphQuestion());
+      } else if (mode === 'w5') {
+        const picked = shuffle(WORLD5_BANK).slice(0, 7);
+        picked.push(genPointSlopeRandom());
+        return shuffle(picked);
       } else if (mode === 'blitz') {
         for (let i = 0; i < 30; i++) {
           const r = Math.random();
@@ -626,6 +961,10 @@
       rankLabel: document.getElementById('rankLabel'),
       streakNum: document.getElementById('streakNum'),
       badgeCount: document.getElementById('badgeCount'),
+      formulasBtn: document.getElementById('formulasBtn'),
+      formulasModal: document.getElementById('formulasModal'),
+      closeFormulasBtn: document.getElementById('closeFormulasBtn'),
+      arenaNotesBtn: document.getElementById('arenaNotesBtn'),
       soundToggleBtn: document.getElementById('soundToggleBtn'),
       soundIcon: document.getElementById('soundIcon'),
       badgesBtn: document.getElementById('badgesBtn'),
@@ -643,6 +982,10 @@
       promptLabel: document.getElementById('promptLabel'),
       algebraDisplay: document.getElementById('algebraDisplay'),
       equationText: document.getElementById('equationText'),
+      writingDisplay: document.getElementById('writingDisplay'),
+      writingTag: document.getElementById('writingTag'),
+      writingQuestionText: document.getElementById('writingQuestionText'),
+      writingMathGiven: document.getElementById('writingMathGiven'),
       graphDisplay: document.getElementById('graphDisplay'),
       graphCanvas: document.getElementById('graphCanvas'),
       slopeInput: document.getElementById('slopeInput'),
@@ -664,7 +1007,15 @@
       scratchMsg: document.getElementById('scratchMsg'),
       answerForm: document.getElementById('answerForm'),
       algebraInputWrap: document.getElementById('algebraInputWrap'),
+      singleInputPrefix: document.getElementById('singleInputPrefix'),
       answerInput: document.getElementById('answerInput'),
+      slopeInterceptInputWrap: document.getElementById('slopeInterceptInputWrap'),
+      siSlopeInput: document.getElementById('siSlopeInput'),
+      siInterceptInput: document.getElementById('siInterceptInput'),
+      interceptPairWrap: document.getElementById('interceptPairWrap'),
+      xIntInput: document.getElementById('xIntInput'),
+      yIntInput: document.getElementById('yIntInput'),
+      mcOptionsWrap: document.getElementById('mcOptionsWrap'),
       submitBtn: document.getElementById('submitBtn'),
       feedbackBanner: document.getElementById('feedbackBanner'),
       feedbackIcon: document.getElementById('feedbackIcon'),
@@ -698,16 +1049,19 @@
         const done = profile.completedWorlds.includes(w.id);
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'glass-card rounded-2xl p-5 text-left hover:border-indigo-400/60 transition-all group relative overflow-hidden active:scale-[0.99]';
+        card.className = `glass-card rounded-2xl p-5 text-left hover:border-indigo-400/60 transition-all group relative overflow-hidden active:scale-[0.99] ${w.isNew ? 'sm:col-span-2 border-cyan-400/40' : ''}`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${w.color} flex items-center justify-center font-extrabold text-white text-lg shadow-md group-hover:scale-105 transition-transform">
               ${w.num}
             </div>
-            ${done
-              ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Completed</span>'
-              : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">${w.questionsCount} Quests</span>`
-            }
+            <div class="flex items-center gap-1.5">
+              ${w.isNew ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">Unit 2 Review</span>' : ''}
+              ${done
+                ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Completed</span>'
+                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">${w.questionsCount} Quests</span>`
+              }
+            </div>
           </div>
           <h4 class="text-base font-extrabold text-white mb-1">${w.title}</h4>
           <p class="text-xs text-slate-300 mb-3">${w.subtitle}</p>
@@ -925,6 +1279,7 @@
         attemptedCount: 0,
         xpEarned: 0,
         answeredCurrent: false,
+        selectedMcOption: null,
         timerId: null,
         timeLeft: 60,
         scratch: null
@@ -932,6 +1287,7 @@
 
       const world = WORLDS.find((w) => w.id === mode);
       el.modeTitleBadge.textContent = world ? `World ${world.num}: ${world.title}` : '60s Blitz Mode';
+      el.arenaNotesBtn.classList.toggle('hidden', mode !== 'w5');
 
       if (mode === 'blitz') {
         session.timerId = setInterval(() => {
@@ -948,6 +1304,17 @@
       loadCurrentQuestion();
     }
 
+    function hideAllQuestionInputs() {
+      el.algebraDisplay.classList.add('hidden');
+      el.writingDisplay.classList.add('hidden');
+      el.graphDisplay.classList.add('hidden');
+      el.balanceHelperWrap.classList.add('hidden');
+      el.algebraInputWrap.classList.add('hidden');
+      el.slopeInterceptInputWrap.classList.add('hidden');
+      el.interceptPairWrap.classList.add('hidden');
+      el.mcOptionsWrap.classList.add('hidden');
+    }
+
     function loadCurrentQuestion() {
       const q = session.questions[session.index];
       if (!q) {
@@ -955,27 +1322,30 @@
         return;
       }
       session.answeredCurrent = false;
+      session.selectedMcOption = null;
       el.feedbackBanner.classList.add('hidden');
       el.nextQuestionBtn.classList.add('hidden');
       el.hintBox.classList.add('hidden');
       el.submitBtn.disabled = false;
       el.submitBtn.classList.remove('opacity-50');
+      el.submitBtn.classList.remove('hidden');
 
       el.progressPill.textContent = session.mode === 'blitz'
         ? `Solved: ${session.correctCount}`
         : `${session.index + 1} / ${session.questions.length}`;
 
       renderStatusRight();
+      hideAllQuestionInputs();
 
       if (q.type === 'algebra') {
         el.promptLabel.textContent = 'Solve for x';
         el.algebraDisplay.classList.remove('hidden');
-        el.graphDisplay.classList.add('hidden');
         el.algebraInputWrap.classList.remove('hidden');
         el.balanceHelperWrap.classList.remove('hidden');
         el.balancePanel.classList.add('hidden');
         el.toggleBalanceLabel.textContent = 'Open Step-by-Step Balance Scratchpad';
 
+        el.singleInputPrefix.textContent = 'x =';
         el.equationText.textContent = q.text;
         el.answerInput.value = '';
         el.answerInput.disabled = false;
@@ -984,18 +1354,56 @@
         session.scratch = { ...q.state };
         el.scratchMsg.textContent = '';
         renderScratchpad();
-      } else {
+      } else if (q.type === 'graph') {
         el.promptLabel.textContent = 'Match the Linear Graph (y = mx + b)';
-        el.algebraDisplay.classList.add('hidden');
         el.graphDisplay.classList.remove('hidden');
-        el.algebraInputWrap.classList.add('hidden');
-        el.balanceHelperWrap.classList.add('hidden');
 
         el.slopeInput.value = 1;
         el.interceptInput.value = 0;
         el.slopeValLabel.textContent = '1';
         el.interceptValLabel.textContent = '0';
         drawGraph(q.m, q.b, 1, 0, true);
+      } else {
+        // World 5 question types
+        el.promptLabel.textContent = 'Unit 2: Writing Linear Equations';
+        el.writingDisplay.classList.remove('hidden');
+        el.writingTag.textContent = q.tag;
+        el.writingQuestionText.textContent = q.prompt;
+        el.writingMathGiven.textContent = q.given;
+
+        if (q.type === 'slope_intercept') {
+          el.slopeInterceptInputWrap.classList.remove('hidden');
+          el.siSlopeInput.value = '';
+          el.siInterceptInput.value = '';
+          el.siSlopeInput.focus();
+        } else if (q.type === 'intercept_pair') {
+          el.interceptPairWrap.classList.remove('hidden');
+          el.xIntInput.value = '';
+          el.yIntInput.value = '';
+          el.xIntInput.focus();
+        } else if (q.type === 'single_num') {
+          el.algebraInputWrap.classList.remove('hidden');
+          el.singleInputPrefix.textContent = q.prefix || 'x =';
+          el.answerInput.value = '';
+          el.answerInput.focus();
+        } else if (q.type === 'mc') {
+          el.mcOptionsWrap.classList.remove('hidden');
+          el.mcOptionsWrap.innerHTML = '';
+          shuffle(q.options).forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'p-3 rounded-xl bg-slate-900/90 border border-slate-600 hover:border-cyan-400 text-white font-mono-math text-sm font-bold transition-all text-center';
+            btn.textContent = opt;
+            btn.addEventListener('click', () => {
+              session.selectedMcOption = opt;
+              Array.from(el.mcOptionsWrap.children).forEach((c) => {
+                c.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+              });
+              btn.classList.add('border-cyan-400', 'bg-cyan-500/20');
+            });
+            el.mcOptionsWrap.appendChild(btn);
+          });
+        }
       }
     }
 
@@ -1009,19 +1417,56 @@
       let correctDesc = '';
 
       if (q.type === 'algebra') {
-        const val = parseFloat(el.answerInput.value);
+        const val = parseFractionOrNum(el.answerInput.value);
         if (Number.isNaN(val)) {
           el.questionCard.classList.add('animate-shake');
           setTimeout(() => el.questionCard.classList.remove('animate-shake'), 360);
           return;
         }
-        isCorrect = Math.abs(val - q.answer) < 0.001;
+        isCorrect = Math.abs(val - q.answer) < 0.01;
         correctDesc = `x = ${q.answer}`;
-      } else {
+      } else if (q.type === 'graph') {
         const userM = parseInt(el.slopeInput.value, 10);
         const userB = parseInt(el.interceptInput.value, 10);
         isCorrect = (userM === q.m && userB === q.b);
         correctDesc = `m = ${q.m}, b = ${q.b} (y = ${fmtTerm(q.m, true)}${fmtConst(q.b, true)})`;
+      } else if (q.type === 'slope_intercept') {
+        const userM = parseFractionOrNum(el.siSlopeInput.value);
+        const userB = parseFractionOrNum(el.siInterceptInput.value);
+        if (Number.isNaN(userM) || Number.isNaN(userB)) {
+          el.questionCard.classList.add('animate-shake');
+          setTimeout(() => el.questionCard.classList.remove('animate-shake'), 360);
+          return;
+        }
+        isCorrect = Math.abs(userM - q.m) < 0.01 && Math.abs(userB - q.b) < 0.01;
+        correctDesc = q.answerDesc;
+      } else if (q.type === 'intercept_pair') {
+        const ux = parseFractionOrNum(el.xIntInput.value);
+        const uy = parseFractionOrNum(el.yIntInput.value);
+        if (Number.isNaN(ux) || Number.isNaN(uy)) {
+          el.questionCard.classList.add('animate-shake');
+          setTimeout(() => el.questionCard.classList.remove('animate-shake'), 360);
+          return;
+        }
+        isCorrect = Math.abs(ux - q.xInt) < 0.01 && Math.abs(uy - q.yInt) < 0.01;
+        correctDesc = q.answerDesc;
+      } else if (q.type === 'single_num') {
+        const val = parseFractionOrNum(el.answerInput.value);
+        if (Number.isNaN(val)) {
+          el.questionCard.classList.add('animate-shake');
+          setTimeout(() => el.questionCard.classList.remove('animate-shake'), 360);
+          return;
+        }
+        isCorrect = Math.abs(val - q.answer) < 0.01;
+        correctDesc = q.answerDesc;
+      } else if (q.type === 'mc') {
+        if (!session.selectedMcOption) {
+          el.questionCard.classList.add('animate-shake');
+          setTimeout(() => el.questionCard.classList.remove('animate-shake'), 360);
+          return;
+        }
+        isCorrect = session.selectedMcOption === q.answer;
+        correctDesc = q.answer;
       }
 
       session.attemptedCount += 1;
@@ -1081,7 +1526,7 @@
           el.feedbackText.textContent = `Out of hearts! The answer was ${correctDesc}.`;
           el.submitBtn.disabled = true;
           el.submitBtn.classList.add('opacity-50');
-          setTimeout(() => finishSession(false), 1400);
+          setTimeout(() => finishSession(false), 1600);
         } else {
           el.feedbackText.textContent = session.mode === 'blitz'
             ? `Not quite! Try again or check your sign.`
@@ -1132,6 +1577,10 @@
       el.soundIcon.setAttribute('data-lucide', muted ? 'volume-x' : 'volume-2');
       if (window.lucide) lucide.createIcons();
     });
+
+    el.formulasBtn.addEventListener('click', () => el.formulasModal.classList.remove('hidden'));
+    el.arenaNotesBtn.addEventListener('click', () => el.formulasModal.classList.remove('hidden'));
+    el.closeFormulasBtn.addEventListener('click', () => el.formulasModal.classList.add('hidden'));
 
     el.badgesBtn.addEventListener('click', () => {
       renderBadgesModal();
