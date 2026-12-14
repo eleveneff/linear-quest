@@ -61,11 +61,11 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
         <!-- XP Bar -->
         <div class="flex items-center gap-2 bg-slate-900/70 px-3 py-1.5 rounded-xl border border-slate-700/60">
           <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
-          <div class="w-20 sm:w-28">
+          <div class="w-20 sm:w-24">
             <div class="flex justify-between text-[11px] font-semibold text-slate-300 mb-0.5">
               <span>LVL <span id="levelNum">1</span></span>
               <span id="xpText">0/100</span>
@@ -81,6 +81,12 @@
           <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i>
           <span id="streakNum" class="text-sm font-bold text-white">0</span>
         </div>
+
+        <!-- Progress Report Button -->
+        <button id="reportBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-slate-200 hover:border-purple-400 text-xs font-semibold transition-colors" title="Student & Parent Progress Report">
+          <i data-lucide="bar-chart-2" class="w-4 h-4 text-purple-400"></i>
+          <span class="hidden sm:inline">Report</span>
+        </button>
 
         <!-- Formula Reference Button -->
         <button id="formulasBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-slate-200 hover:border-cyan-400 text-xs font-semibold transition-colors" title="Formulas & Worked Examples">
@@ -109,20 +115,40 @@
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 mb-2">
-              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Algebra Adventure
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Adaptive Algebra Adventure
             </span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-1">Choose Your Next Quest</h2>
             <p class="text-sm text-slate-300 max-w-xl">
-              Master linear equations step by step—including Point-Slope, Two Points, Intercepts, and Parallel/Perpendicular lines!
+              Master linear equations with adaptive bonus reps when a topic feels tricky, mixed word problems, and live mastery tracking!
             </p>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="startBlitzBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-bold text-sm shadow-lg shadow-rose-500/20 transition-all active:scale-95">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <button id="startTargetedBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
+              <i data-lucide="target" class="w-4 h-4"></i>
+              Smart Review
+            </button>
+            <button id="startBlitzBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-bold text-sm shadow-lg shadow-rose-500/20 transition-all active:scale-95">
               <i data-lucide="timer" class="w-4 h-4"></i>
               60s Blitz Mode
             </button>
           </div>
         </div>
+      </section>
+
+      <!-- Struggle Alert Banner (shown if any skill < 75%) -->
+      <section id="focusBanner" class="hidden glass-card rounded-2xl p-4 border-amber-400/30 bg-amber-500/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Recommended Focus</p>
+            <p id="focusBannerText" class="text-sm text-slate-200"></p>
+          </div>
+        </div>
+        <button id="focusPracticeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">
+          Practice Focus Area →
+        </button>
       </section>
 
       <!-- Practice vs Challenge Toggle -->
@@ -134,22 +160,23 @@
         </label>
       </div>
 
-      <!-- 5 Worlds Grid -->
+      <!-- Modular Worlds Grid -->
       <section id="worldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Populated by JS -->
+        <!-- Populated by JS from MODULE_REGISTRY -->
       </section>
     </main>
 
     <!-- VIEW 2: GAMEPLAY ARENA -->
     <section id="gameView" class="hidden space-y-4">
       <!-- Arena Sub-header -->
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
         <button id="backToMapBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
           <i data-lucide="arrow-left" class="w-4 h-4"></i> Map
         </button>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
           <span id="modeTitleBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">World 1</span>
+          <span id="bonusRepBadge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 animate-pop">Power-Up Rep (+30 XP)</span>
           <span id="progressPill" class="text-xs font-semibold text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">1 / 6</span>
         </div>
 
@@ -164,7 +191,7 @@
         <div class="flex items-center justify-between mb-3 gap-2">
           <span id="promptLabel" class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Solve for x</span>
           <div class="flex items-center gap-2">
-            <button id="arenaNotesBtn" type="button" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-500/25 transition-colors">
+            <button id="arenaNotesBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-500/25 transition-colors">
               <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Formulas
             </button>
             <button id="hintBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25 transition-colors">
@@ -175,11 +202,11 @@
 
         <!-- Algebraic Equation Display (Worlds 1-3 & Blitz) -->
         <div id="algebraDisplay" class="py-5 text-center">
+          <p id="algebraStoryText" class="hidden text-sm sm:text-base text-slate-200 max-w-xl mx-auto mb-3 leading-relaxed"></p>
           <div id="equationText" class="font-mono-math text-2xl sm:text-4xl font-bold text-white tracking-tight">2x + 5 = 13</div>
-          <p id="stepTrackerText" class="text-xs text-slate-400 mt-2 hidden"></p>
         </div>
 
-        <!-- Writing Linear Equations Display (World 5) -->
+        <!-- Writing Linear Equations & Word Problems Display (World 5 / Smart Review) -->
         <div id="writingDisplay" class="hidden py-3 space-y-3">
           <div id="writingPromptBox" class="bg-slate-900/70 rounded-xl p-4 sm:p-5 border border-slate-700/60 text-center">
             <span id="writingTag" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 mb-2">Point-Slope</span>
@@ -255,7 +282,7 @@
 
         <!-- Answer Submission Row -->
         <form id="answerForm" class="mt-4 space-y-3">
-          <!-- Single value input (Worlds 1-3, Blitz, or single-number World 5) -->
+          <!-- Single value input -->
           <div id="algebraInputWrap" class="flex items-center gap-2 bg-slate-900/90 border border-slate-600 focus-within:border-indigo-400 rounded-xl px-4 py-2.5">
             <span id="singleInputPrefix" class="font-mono-math text-lg font-bold text-indigo-300">x =</span>
             <input id="answerInput" type="text" placeholder="Type your answer (e.g. 4 or -3/4)..." class="w-full bg-transparent text-white font-mono-math text-lg font-bold focus:outline-none" autocomplete="off" />
@@ -289,7 +316,7 @@
             </div>
           </div>
 
-          <!-- Multiple Choice Options (Parallel/Perp/Neither, Vertical/Horizontal) -->
+          <!-- Multiple Choice Options -->
           <div id="mcOptionsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <!-- Populated dynamically -->
           </div>
@@ -337,9 +364,18 @@
         </div>
       </div>
 
+      <!-- Session Skill Breakdown -->
+      <div id="summarySkillsBox" class="max-w-md mx-auto text-left bg-slate-900/70 p-4 rounded-xl border border-slate-700/60 space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Skills Practiced This Round</p>
+        <div id="summarySkillsList" class="space-y-1.5 text-xs"></div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
         <button id="summaryRetryBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold border border-slate-600 transition-colors">
           Play Again
+        </button>
+        <button id="summaryReportBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 text-sm font-bold border border-purple-500/40 transition-colors">
+          View Progress Report
         </button>
         <button id="summaryMapBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg transition-all">
           Back to Quest Map
@@ -364,6 +400,83 @@
         <div class="pt-2 border-t border-slate-700/60 flex justify-between items-center text-xs text-slate-400">
           <span>Progress saves automatically</span>
           <button id="resetProgressBtn" type="button" class="text-rose-400 hover:text-rose-300 font-semibold">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS REPORT MODAL (STUDENT & PARENT) -->
+    <div id="reportModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="glass-card rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between shrink-0">
+          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="bar-chart-2" class="w-5 h-5 text-purple-400"></i> Learning Progress Report
+          </h3>
+          <button id="closeReportBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Tabs: Student Mastery vs Parent Summary -->
+        <div class="flex items-center gap-2 shrink-0 bg-slate-900/70 p-1 rounded-xl border border-slate-700/60">
+          <button id="tabStudentBtn" type="button" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-colors">
+            My Skill Mastery
+          </button>
+          <button id="tabParentBtn" type="button" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-colors">
+            Parent Summary
+          </button>
+        </div>
+
+        <!-- Tab 1: Student Mastery -->
+        <div id="reportStudentView" class="space-y-3 overflow-y-auto pr-1">
+          <div id="studentSkillBars" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab 2: Parent Summary -->
+        <div id="reportParentView" class="hidden space-y-4 overflow-y-auto pr-1 text-xs sm:text-sm">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/60 text-center">
+              <p class="text-[11px] text-slate-400 uppercase font-semibold">Total Solved</p>
+              <p id="parentTotalSolved" class="text-lg font-extrabold text-white mt-0.5">0</p>
+            </div>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/60 text-center">
+              <p class="text-[11px] text-slate-400 uppercase font-semibold">Overall Accuracy</p>
+              <p id="parentOverallAcc" class="text-lg font-extrabold text-emerald-400 mt-0.5">--%</p>
+            </div>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/60 text-center">
+              <p class="text-[11px] text-slate-400 uppercase font-semibold">Best Streak</p>
+              <p id="parentBestStreak" class="text-lg font-extrabold text-orange-400 mt-0.5">0</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-rose-500/10 border border-rose-400/30 rounded-xl p-3.5 space-y-1.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Needs Extra Practice (&lt; 75%)
+              </p>
+              <ul id="parentStrugglesList" class="text-xs text-slate-200 space-y-1"></ul>
+            </div>
+            <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-xl p-3.5 space-y-1.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Strongest Areas (≥ 80%)
+              </p>
+              <ul id="parentStrengthsList" class="text-xs text-slate-200 space-y-1"></ul>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-xl p-3.5 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Recent Sessions</p>
+            <div id="parentHistoryList" class="space-y-1.5 text-xs text-slate-300"></div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-700/60 flex flex-wrap justify-between items-center gap-2 shrink-0">
+          <button id="copyReportBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600 transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="copyReportLabel">Copy Parent Report</span>
+          </button>
+          <button id="reportTargetedBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-400 hover:to-indigo-500 text-white text-xs font-bold transition-all">
+            <i data-lucide="target" class="w-3.5 h-3.5"></i> Practice Weakest Skills
+          </button>
         </div>
       </div>
     </div>
@@ -463,122 +576,6 @@
       };
     })();
 
-    // --- Game Data & State ---
-    const WORLDS = [
-      {
-        id: 'w1',
-        num: 1,
-        title: 'One-Step Outpost',
-        subtitle: 'Inverse operations with +, −, ×, ÷',
-        example: 'x + 7 = 15',
-        color: 'from-sky-500 to-indigo-600',
-        badgeId: 'b_w1',
-        questionsCount: 6
-      },
-      {
-        id: 'w2',
-        num: 2,
-        title: 'Two-Step Temple',
-        subtitle: 'Undo addition/subtraction, then multiply/divide',
-        example: '3x − 4 = 11',
-        color: 'from-indigo-500 to-purple-600',
-        badgeId: 'b_w2',
-        questionsCount: 6
-      },
-      {
-        id: 'w3',
-        num: 3,
-        title: 'Distribute & Conquer',
-        subtitle: 'Parentheses & variables on both sides',
-        example: '2(x + 3) = x + 10',
-        color: 'from-purple-500 to-pink-600',
-        badgeId: 'b_w3',
-        questionsCount: 6
-      },
-      {
-        id: 'w4',
-        num: 4,
-        title: 'Slope-Intercept Peak',
-        subtitle: 'Interactive graphing with y = mx + b',
-        example: 'y = 2x − 1',
-        color: 'from-emerald-500 to-teal-600',
-        badgeId: 'b_w4',
-        questionsCount: 5
-      },
-      {
-        id: 'w5',
-        num: 5,
-        title: 'Writing Linear Equations',
-        subtitle: 'Point-slope, 2 points, intercepts, parallel & perpendicular',
-        example: 'y − y₁ = m(x − x₁)',
-        color: 'from-cyan-500 to-blue-600',
-        badgeId: 'b_w5',
-        questionsCount: 8,
-        isNew: true
-      }
-    ];
-
-    const BADGES = [
-      { id: 'b_w1', name: 'Outpost Scout', desc: 'Complete World 1: One-Step Outpost', icon: 'shield-check' },
-      { id: 'b_w2', name: 'Temple Tactician', desc: 'Complete World 2: Two-Step Temple', icon: 'compass' },
-      { id: 'b_w3', name: 'Balance Master', desc: 'Complete World 3: Distribute & Conquer', icon: 'scale' },
-      { id: 'b_w4', name: 'Slope Summit', desc: 'Complete World 4: Slope-Intercept Peak', icon: 'trending-up' },
-      { id: 'b_w5', name: 'Line Architect', desc: 'Complete World 5: Writing Linear Equations', icon: 'pen-tool' },
-      { id: 'b_streak', name: 'Hot Streak!', desc: 'Get 5 correct answers in a row', icon: 'flame' }
-    ];
-
-    const RANKS = [
-      'Apprentice Solver',
-      'Equation Explorer',
-      'Variable Whisperer',
-      'Slope Strategist',
-      'Line Architect',
-      'Algebra Champion'
-    ];
-
-    let profile = {
-      xp: 0,
-      level: 1,
-      bestStreak: 0,
-      completedWorlds: [],
-      badges: []
-    };
-
-    function loadProfile() {
-      try {
-        const raw = localStorage.getItem('linear_quest_v1');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          profile = { ...profile, ...parsed };
-        }
-      } catch (e) {}
-    }
-
-    function saveProfile() {
-      try {
-        localStorage.setItem('linear_quest_v1', JSON.stringify(profile));
-      } catch (e) {}
-    }
-
-    // Active Session State
-    let session = {
-      mode: 'w1',
-      practice: false,
-      questions: [],
-      index: 0,
-      hearts: 3,
-      streak: 0,
-      maxSessionStreak: 0,
-      correctCount: 0,
-      attemptedCount: 0,
-      xpEarned: 0,
-      answeredCurrent: false,
-      selectedMcOption: null,
-      timerId: null,
-      timeLeft: 60,
-      scratch: null
-    };
-
     // --- Math Helpers & Fraction Parser ---
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -613,6 +610,7 @@
       return val > 0 ? ` + ${val}` : ` - ${Math.abs(val)}`;
     }
 
+    // --- Question Generators by Skill (Easy to extend!) ---
     function genOneStep() {
       const type = pick(['add', 'sub', 'mul', 'div']);
       const x = randInt(-9, 12);
@@ -621,6 +619,7 @@
         const rhs = x + k;
         return {
           type: 'algebra',
+          skill: 'One-Step Equations',
           text: `x + ${k} = ${rhs}`,
           answer: x,
           hint: `Subtract ${k} from both sides to isolate x.`,
@@ -632,6 +631,7 @@
         const rhs = x - k;
         return {
           type: 'algebra',
+          skill: 'One-Step Equations',
           text: `x - ${k} = ${rhs}`,
           answer: x,
           hint: `Add ${k} to both sides to cancel out - ${k}.`,
@@ -643,6 +643,7 @@
         const rhs = a * x;
         return {
           type: 'algebra',
+          skill: 'One-Step Equations',
           text: `${a}x = ${rhs}`,
           answer: x,
           hint: `Divide both sides by ${a}.`,
@@ -654,6 +655,7 @@
       const ans = d * q;
       return {
         type: 'algebra',
+        skill: 'One-Step Equations',
         text: `x / ${d} = ${q}`,
         answer: ans,
         hint: `Multiply both sides by ${d} to undo the division.`,
@@ -670,11 +672,48 @@
       const undoOp = b > 0 ? `Subtract ${b} from` : `Add ${Math.abs(b)} to`;
       return {
         type: 'algebra',
+        skill: 'Two-Step Equations',
         text: eq,
         answer: x,
         hint: `Step 1: ${undoOp} both sides. Step 2: Divide both sides by ${a}.`,
         state: { lx: a, lc: b, rx: 0, rc: rhs }
       };
+    }
+
+    function genTwoStepWordProblem() {
+      const templates = [
+        () => {
+          const x = randInt(3, 10);
+          const fee = pick([10, 15, 20, 25]);
+          const rate = pick([5, 8, 12, 15]);
+          const total = rate * x + fee;
+          return {
+            type: 'algebra',
+            skill: 'Word Problems',
+            story: `A kayak rental charges a $${fee} launch fee plus $${rate} per hour. If your total bill was $${total}, how many hours (x) did you rent it?`,
+            text: `${rate}x + ${fee} = ${total}`,
+            answer: x,
+            hint: `Subtract the $${fee} launch fee from $${total}, then divide by $${rate}/hr.`,
+            state: { lx: rate, lc: fee, rx: 0, rc: total }
+          };
+        },
+        () => {
+          const x = randInt(4, 12);
+          const start = pick([12, 18, 24, 30]);
+          const weekly = pick([4, 5, 6, 10]);
+          const goal = start + weekly * x;
+          return {
+            type: 'algebra',
+            skill: 'Word Problems',
+            story: `Maya already has $${start} saved and earns $${weekly} each week walking dogs. How many weeks (x) until she has $${goal}?`,
+            text: `${weekly}x + ${start} = ${goal}`,
+            answer: x,
+            hint: `Subtract $${start} from $${goal}, then divide by $${weekly}.`,
+            state: { lx: weekly, lc: start, rx: 0, rc: goal }
+          };
+        }
+      ];
+      return pick(templates)();
     }
 
     function genAdvanced() {
@@ -687,6 +726,7 @@
         const inner = `x${fmtConst(p, true)}`;
         return {
           type: 'algebra',
+          skill: 'Distribute & Both Sides',
           text: `${k}(${inner}) = ${rhs}`,
           answer: x,
           hint: `Distribute ${k} to get ${k}x${fmtConst(k * p, true)} = ${rhs}, or divide both sides by ${k} first!`,
@@ -701,6 +741,7 @@
       const rhs = `${fmtTerm(c, true)}${fmtConst(d, true)}`;
       return {
         type: 'algebra',
+        skill: 'Distribute & Both Sides',
         text: `${lhs} = ${rhs}`,
         answer: x,
         hint: `Move x terms to one side by subtracting ${c}x from both sides, then solve the two-step equation.`,
@@ -713,201 +754,23 @@
       const b = randInt(-4, 4);
       return {
         type: 'graph',
+        skill: 'Graphing y = mx + b',
         m,
         b,
         hint: `Check where the cyan line crosses the vertical y-axis (that's b), then count rise over run from one grid dot to the next (that's m).`
       };
     }
 
-    // --- World 5: Writing Linear Equations (Worksheet-aligned) ---
-    const WORLD5_BANK = [
-      // Point-Slope -> Slope-Intercept
-      {
-        type: 'slope_intercept',
-        tag: 'Point-Slope',
-        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
-        given: '(4, 1);  slope = 2',
-        m: 2,
-        b: -7,
-        answerDesc: 'y = 2x - 7',
-        hint: 'Use y - 1 = 2(x - 4). Distribute 2 to get y - 1 = 2x - 8, then add 1 to both sides.'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Point-Slope',
-        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
-        given: '(2, 4);  slope = 1/2',
-        m: 0.5,
-        b: 3,
-        answerDesc: 'y = (1/2)x + 3',
-        hint: 'Use y - 4 = (1/2)(x - 2). Distribute 1/2 to get y - 4 = (1/2)x - 1, then add 4 to both sides.'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Point-Slope',
-        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
-        given: '(-8, -1);  slope = -3/4',
-        m: -0.75,
-        b: -7,
-        answerDesc: 'y = (-3/4)x - 7',
-        hint: 'Use y + 1 = (-3/4)(x + 8). Since (-3/4)·8 = -6, you get y + 1 = (-3/4)x - 6. Subtract 1.'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Point-Slope',
-        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
-        given: '(4, -3);  slope = -1',
-        m: -1,
-        b: 1,
-        answerDesc: 'y = -x + 1',
-        hint: 'Use y + 3 = -1(x - 4) → y + 3 = -x + 4 → subtract 3 from both sides.'
-      },
-      // Two Points -> Slope-Intercept
-      {
-        type: 'slope_intercept',
-        tag: 'Given Two Points',
-        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
-        given: '(-3, 7)  and  (1, -1)',
-        m: -2,
-        b: 1,
-        answerDesc: 'y = -2x + 1',
-        hint: 'm = (-1 - 7) / (1 - (-3)) = -8 / 4 = -2. Then plug (1, -1) into y - y₁ = m(x - x₁).'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Given Two Points',
-        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
-        given: '(2, -1)  and  (4, -6)',
-        m: -2.5,
-        b: 4,
-        answerDesc: 'y = (-5/2)x + 4',
-        hint: 'm = (-6 - (-1)) / (4 - 2) = -5/2. Then y + 1 = (-5/2)(x - 2) → y + 1 = (-5/2)x + 5.'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Given Two Points',
-        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
-        given: '(-8, 1)  and  (0, -5)',
-        m: -0.75,
-        b: -5,
-        answerDesc: 'y = (-3/4)x - 5',
-        hint: 'Notice (0, -5) is already the y-intercept b = -5! Find m = (-5 - 1)/(0 - (-8)) = -6/8 = -3/4.'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Given Two Points',
-        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
-        given: '(-3, -8)  and  (2, 7)',
-        m: 3,
-        b: 1,
-        answerDesc: 'y = 3x + 1',
-        hint: 'm = (7 - (-8)) / (2 - (-3)) = 15 / 5 = 3. Then y - 7 = 3(x - 2).'
-      },
-      // Horizontal & Vertical Lines
-      {
-        type: 'mc',
-        tag: 'Horizontal & Vertical',
-        prompt: 'Write the equation of the line passing through these two points:',
-        given: '(2, 4)  and  (2, 7)',
-        options: ['x = 2', 'y = 2', 'x = 4', 'y = 7'],
-        answer: 'x = 2',
-        hint: 'Both points have the same x-coordinate (2), so the line is vertical: x = #.'
-      },
-      {
-        type: 'mc',
-        tag: 'Horizontal & Vertical',
-        prompt: 'Write the equation of the line passing through these two points:',
-        given: '(5, -4)  and  (7, -4)',
-        options: ['y = -4', 'x = -4', 'y = 5', 'x = 7'],
-        answer: 'y = -4',
-        hint: 'Both points have the same y-coordinate (-4), so the line is horizontal: y = #.'
-      },
-      // Intercepts
-      {
-        type: 'intercept_pair',
-        tag: 'x- and y-Intercepts',
-        prompt: 'Algebraically find the x-intercept and y-intercept of the line:',
-        given: '5y - 3x = 30',
-        xInt: -10,
-        yInt: 6,
-        answerDesc: 'x-int: (-10, 0), y-int: (0, 6)',
-        hint: 'Set y = 0 → -3x = 30 → x = -10. Set x = 0 → 5y = 30 → y = 6.'
-      },
-      // Parallel & Perpendicular
-      {
-        type: 'slope_intercept',
-        tag: 'Parallel Lines',
-        prompt: 'Write the equation of the line passing through (5, 3) and parallel to:',
-        given: '12y - 9x = 24',
-        m: 0.75,
-        b: -0.75,
-        answerDesc: 'y = (3/4)x - 3/4',
-        hint: 'Solve 12y = 9x + 24 for y → y = (3/4)x + 2. Parallel lines keep m = 3/4. Plug in (5, 3)!'
-      },
-      {
-        type: 'mc',
-        tag: 'Parallel vs Perpendicular',
-        prompt: 'Determine if the lines passing through the given points are parallel, perpendicular, or neither:',
-        given: 'Line 1: (7, 3) & (1, 3)   |   Line 2: (5, 2) & (5, -3)',
-        options: ['Perpendicular', 'Parallel', 'Neither', 'Same Line'],
-        answer: 'Perpendicular',
-        hint: 'Line 1 has slope 0 (horizontal) and Line 2 has undefined slope (vertical). Horizontal and vertical lines are perpendicular!'
-      },
-      {
-        type: 'mc',
-        tag: 'Parallel vs Perpendicular',
-        prompt: 'Determine whether these two lines are parallel, perpendicular, or neither:',
-        given: '7x - 5y = 16.3   and   -5 + 7y = 5x',
-        options: ['Neither', 'Parallel', 'Perpendicular', 'Same Line'],
-        answer: 'Neither',
-        hint: 'First line: m = 7/5. Second line: 7y = 5x + 5 → m = 5/7. They are reciprocals, but NOT opposite signs!'
-      },
-      {
-        type: 'single_num',
-        tag: 'Parallel Challenge',
-        prefix: 'k =',
-        prompt: 'Find the value of k so that the two lines are parallel:',
-        given: '2(y - 7) = -3x   and   (5/6)(y - kx) = -5/4',
-        answer: -1.5,
-        answerDesc: 'k = -3/2',
-        hint: 'First line: y = (-3/2)x + 7 (m = -3/2). Second line: y - kx = -3/2 → y = kx - 3/2. Match slopes: k = -3/2!'
-      },
-      // Word Problems & Collinear
-      {
-        type: 'slope_intercept',
-        tag: 'Real-World Linear Model',
-        prompt: 'A boat rental charges a $20 transportation fee plus $15 each hour. Write the cost equation (y = mx + b) for x hours:',
-        given: 'Fee = $20,  Rate = $15/hr',
-        m: 15,
-        b: 20,
-        answerDesc: 'y = 15x + 20',
-        hint: 'The hourly rate ($15) is the slope m, and the one-time fee ($20) is the y-intercept b.'
-      },
-      {
-        type: 'slope_intercept',
-        tag: 'Temperature Model',
-        prompt: 'Write the linear equation for Fahrenheit (y) in terms of Celsius (x) using these two recorded points:',
-        given: '(-5, 23)  and  (25, 77)',
-        m: 1.8,
-        b: 32,
-        answerDesc: 'y = (9/5)x + 32',
-        hint: 'm = (77 - 23) / (25 - (-5)) = 54/30 = 9/5. Then plug (25, 77) in: 77 = (9/5)(25) + b → 77 = 45 + b.'
-      },
-      {
-        type: 'single_num',
-        tag: 'Collinear Points',
-        prefix: 'y =',
-        prompt: 'Find the value of y such that all three points lie on the same line:',
-        given: 'A(-15, 0),  B(5, 5),  C(3, y)',
-        answer: 4.5,
-        answerDesc: 'y = 9/2 (or 4.5)',
-        hint: 'Find slope AB = (5 - 0)/(5 - (-15)) = 5/20 = 1/4. Set slope BC = (y - 5)/(3 - 5) = 1/4 and solve!'
-      }
-    ];
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
 
     function genPointSlopeRandom() {
-      const mDen = pick([1, 2, 3, 4]);
-      const mNum = pick([-3, -2, -1, 1, 2, 3]);
+      const rawDen = pick([1, 2, 3, 4]);
+      const rawNum = pick([-3, -2, -1, 1, 2, 3]);
+      const g = gcd(Math.abs(rawNum), rawDen);
+      const mNum = rawNum / g;
+      const mDen = rawDen / g;
       const m = mNum / mDen;
       const x1 = mDen * randInt(-3, 3);
       const b = randInt(-6, 6);
@@ -915,6 +778,7 @@
       const mStr = mDen === 1 ? `${mNum}` : `${mNum}/${mDen}`;
       return {
         type: 'slope_intercept',
+        skill: 'Point-Slope',
         tag: 'Point-Slope',
         prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
         given: `(${x1}, ${y1});  slope = ${mStr}`,
@@ -925,27 +789,459 @@
       };
     }
 
-    function buildQuestionSet(mode) {
-      const list = [];
-      if (mode === 'w1') {
-        for (let i = 0; i < 6; i++) list.push(genOneStep());
-      } else if (mode === 'w2') {
-        for (let i = 0; i < 6; i++) list.push(genTwoStep());
-      } else if (mode === 'w3') {
-        for (let i = 0; i < 6; i++) list.push(genAdvanced());
-      } else if (mode === 'w4') {
-        for (let i = 0; i < 5; i++) list.push(genGraphQuestion());
-      } else if (mode === 'w5') {
-        const picked = shuffle(WORLD5_BANK).slice(0, 7);
-        picked.push(genPointSlopeRandom());
-        return shuffle(picked);
-      } else if (mode === 'blitz') {
-        for (let i = 0; i < 30; i++) {
-          const r = Math.random();
-          list.push(r < 0.4 ? genOneStep() : r < 0.8 ? genTwoStep() : genAdvanced());
+    function genLinearWordModel() {
+      const scenarios = [
+        () => {
+          const fee = pick([15, 20, 25, 30]);
+          const rate = pick([10, 12, 15, 18]);
+          return {
+            type: 'slope_intercept',
+            skill: 'Word Problems',
+            tag: 'Real-World Linear Model',
+            prompt: `A boat rental charges a $${fee} transportation fee plus $${rate} each hour. Write the cost equation (y = mx + b) for x hours:`,
+            given: `Fee = $${fee},  Rate = $${rate}/hr`,
+            m: rate,
+            b: fee,
+            answerDesc: `y = ${rate}x + ${fee}`,
+            hint: `The hourly rate ($${rate}) is the slope m, and the one-time fee ($${fee}) is the y-intercept b.`
+          };
+        },
+        () => {
+          const base = pick([25, 35, 40, 50]);
+          const perGb = pick([5, 8, 10]);
+          return {
+            type: 'slope_intercept',
+            skill: 'Word Problems',
+            tag: 'Real-World Linear Model',
+            prompt: `A mobile plan costs $${base} per month plus $${perGb} per extra GB of data. Write the total monthly cost equation (y = mx + b) for x extra GB:`,
+            given: `Monthly base = $${base},  Extra data = $${perGb}/GB`,
+            m: perGb,
+            b: base,
+            answerDesc: `y = ${perGb}x + ${base}`,
+            hint: `The per-GB rate ($${perGb}) multiplies x (slope m), and the fixed monthly cost ($${base}) is b.`
+          };
+        },
+        () => ({
+          type: 'slope_intercept',
+          skill: 'Word Problems',
+          tag: 'Temperature Model',
+          prompt: 'Write the linear equation for Fahrenheit (y) in terms of Celsius (x) using these two recorded points:',
+          given: '(-5, 23)  and  (25, 77)',
+          m: 1.8,
+          b: 32,
+          answerDesc: 'y = (9/5)x + 32',
+          hint: 'm = (77 - 23) / (25 - (-5)) = 54/30 = 9/5. Then plug (25, 77) in: 77 = (9/5)(25) + b → 77 = 45 + b.'
+        })
+      ];
+      return pick(scenarios)();
+    }
+
+    // Worksheet-aligned World 5 Bank
+    const WORLD5_BANK = [
+      {
+        type: 'slope_intercept',
+        skill: 'Point-Slope',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(4, 1);  slope = 2',
+        m: 2,
+        b: -7,
+        answerDesc: 'y = 2x - 7',
+        hint: 'Use y - 1 = 2(x - 4). Distribute 2 to get y - 1 = 2x - 8, then add 1 to both sides.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Point-Slope',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(2, 4);  slope = 1/2',
+        m: 0.5,
+        b: 3,
+        answerDesc: 'y = (1/2)x + 3',
+        hint: 'Use y - 4 = (1/2)(x - 2). Distribute 1/2 to get y - 4 = (1/2)x - 1, then add 4 to both sides.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Point-Slope',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(-8, -1);  slope = -3/4',
+        m: -0.75,
+        b: -7,
+        answerDesc: 'y = (-3/4)x - 7',
+        hint: 'Use y + 1 = (-3/4)(x + 8). Since (-3/4)·8 = -6, you get y + 1 = (-3/4)x - 6. Subtract 1.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Point-Slope',
+        tag: 'Point-Slope',
+        prompt: 'Write the equation in slope-intercept form (y = mx + b) passing through the point with the given slope:',
+        given: '(4, -3);  slope = -1',
+        m: -1,
+        b: 1,
+        answerDesc: 'y = -x + 1',
+        hint: 'Use y + 3 = -1(x - 4) → y + 3 = -x + 4 → subtract 3 from both sides.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Given Two Points',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(-3, 7)  and  (1, -1)',
+        m: -2,
+        b: 1,
+        answerDesc: 'y = -2x + 1',
+        hint: 'm = (-1 - 7) / (1 - (-3)) = -8 / 4 = -2. Then plug (1, -1) into y - y₁ = m(x - x₁).'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Given Two Points',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(2, -1)  and  (4, -6)',
+        m: -2.5,
+        b: 4,
+        answerDesc: 'y = (-5/2)x + 4',
+        hint: 'm = (-6 - (-1)) / (4 - 2) = -5/2. Then y + 1 = (-5/2)(x - 2) → y + 1 = (-5/2)x + 5.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Given Two Points',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(-8, 1)  and  (0, -5)',
+        m: -0.75,
+        b: -5,
+        answerDesc: 'y = (-3/4)x - 5',
+        hint: 'Notice (0, -5) is already the y-intercept b = -5! Find m = (-5 - 1)/(0 - (-8)) = -6/8 = -3/4.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Given Two Points',
+        tag: 'Given Two Points',
+        prompt: 'Find the slope first, then write the equation in slope-intercept form (y = mx + b):',
+        given: '(-3, -8)  and  (2, 7)',
+        m: 3,
+        b: 1,
+        answerDesc: 'y = 3x + 1',
+        hint: 'm = (7 - (-8)) / (2 - (-3)) = 15 / 5 = 3. Then y - 7 = 3(x - 2).'
+      },
+      {
+        type: 'mc',
+        skill: 'Horizontal & Vertical',
+        tag: 'Horizontal & Vertical',
+        prompt: 'Write the equation of the line passing through these two points:',
+        given: '(2, 4)  and  (2, 7)',
+        options: ['x = 2', 'y = 2', 'x = 4', 'y = 7'],
+        answer: 'x = 2',
+        hint: 'Both points have the same x-coordinate (2), so the line is vertical: x = #.'
+      },
+      {
+        type: 'mc',
+        skill: 'Horizontal & Vertical',
+        tag: 'Horizontal & Vertical',
+        prompt: 'Write the equation of the line passing through these two points:',
+        given: '(5, -4)  and  (7, -4)',
+        options: ['y = -4', 'x = -4', 'y = 5', 'x = 7'],
+        answer: 'y = -4',
+        hint: 'Both points have the same y-coordinate (-4), so the line is horizontal: y = #.'
+      },
+      {
+        type: 'intercept_pair',
+        skill: 'Intercepts',
+        tag: 'x- and y-Intercepts',
+        prompt: 'Algebraically find the x-intercept and y-intercept of the line:',
+        given: '5y - 3x = 30',
+        xInt: -10,
+        yInt: 6,
+        answerDesc: 'x-int: (-10, 0), y-int: (0, 6)',
+        hint: 'Set y = 0 → -3x = 30 → x = -10. Set x = 0 → 5y = 30 → y = 6.'
+      },
+      {
+        type: 'slope_intercept',
+        skill: 'Parallel & Perpendicular',
+        tag: 'Parallel Lines',
+        prompt: 'Write the equation of the line passing through (5, 3) and parallel to:',
+        given: '12y - 9x = 24',
+        m: 0.75,
+        b: -0.75,
+        answerDesc: 'y = (3/4)x - 3/4',
+        hint: 'Solve 12y = 9x + 24 for y → y = (3/4)x + 2. Parallel lines keep m = 3/4. Plug in (5, 3)!'
+      },
+      {
+        type: 'mc',
+        skill: 'Parallel & Perpendicular',
+        tag: 'Parallel vs Perpendicular',
+        prompt: 'Determine if the lines passing through the given points are parallel, perpendicular, or neither:',
+        given: 'Line 1: (7, 3) & (1, 3)   |   Line 2: (5, 2) & (5, -3)',
+        options: ['Perpendicular', 'Parallel', 'Neither', 'Same Line'],
+        answer: 'Perpendicular',
+        hint: 'Line 1 has slope 0 (horizontal) and Line 2 has undefined slope (vertical). Horizontal and vertical lines are perpendicular!'
+      },
+      {
+        type: 'mc',
+        skill: 'Parallel & Perpendicular',
+        tag: 'Parallel vs Perpendicular',
+        prompt: 'Determine whether these two lines are parallel, perpendicular, or neither:',
+        given: '7x - 5y = 16.3   and   -5 + 7y = 5x',
+        options: ['Neither', 'Parallel', 'Perpendicular', 'Same Line'],
+        answer: 'Neither',
+        hint: 'First line: m = 7/5. Second line: 7y = 5x + 5 → m = 5/7. They are reciprocals, but NOT opposite signs!'
+      },
+      {
+        type: 'single_num',
+        skill: 'Parallel & Perpendicular',
+        tag: 'Parallel Challenge',
+        prefix: 'k =',
+        prompt: 'Find the value of k so that the two lines are parallel:',
+        given: '2(y - 7) = -3x   and   (5/6)(y - kx) = -5/4',
+        answer: -1.5,
+        answerDesc: 'k = -3/2',
+        hint: 'First line: y = (-3/2)x + 7 (m = -3/2). Second line: y - kx = -3/2 → y = kx - 3/2. Match slopes: k = -3/2!'
+      },
+      {
+        type: 'single_num',
+        skill: 'Given Two Points',
+        tag: 'Collinear Points',
+        prefix: 'y =',
+        prompt: 'Find the value of y such that all three points lie on the same line:',
+        given: 'A(-15, 0),  B(5, 5),  C(3, y)',
+        answer: 4.5,
+        answerDesc: 'y = 9/2 (or 4.5)',
+        hint: 'Find slope AB = (5 - 0)/(5 - (-15)) = 5/20 = 1/4. Set slope BC = (y - 5)/(3 - 5) = 1/4 and solve!'
+      }
+    ];
+
+    const SKILL_GENERATORS = {
+      'One-Step Equations': genOneStep,
+      'Two-Step Equations': genTwoStep,
+      'Distribute & Both Sides': genAdvanced,
+      'Graphing y = mx + b': genGraphQuestion,
+      'Point-Slope': genPointSlopeRandom,
+      'Given Two Points': () => pick(WORLD5_BANK.filter((q) => q.skill === 'Given Two Points')),
+      'Horizontal & Vertical': () => pick(WORLD5_BANK.filter((q) => q.skill === 'Horizontal & Vertical')),
+      'Intercepts': () => pick(WORLD5_BANK.filter((q) => q.skill === 'Intercepts')),
+      'Parallel & Perpendicular': () => pick(WORLD5_BANK.filter((q) => q.skill === 'Parallel & Perpendicular')),
+      'Word Problems': () => (Math.random() < 0.5 ? genTwoStepWordProblem() : genLinearWordModel())
+    };
+
+    // --- Modular Curriculum Registry (Add new modules here!) ---
+    const MODULE_REGISTRY = [
+      {
+        id: 'w1',
+        num: 1,
+        title: 'One-Step Outpost',
+        subtitle: 'Inverse operations with +, −, ×, ÷',
+        example: 'x + 7 = 15',
+        color: 'from-sky-500 to-indigo-600',
+        badgeId: 'b_w1',
+        questionsCount: 6,
+        generator: () => {
+          const list = [];
+          for (let i = 0; i < 5; i++) list.push(genOneStep());
+          list.push(genTwoStepWordProblem());
+          return shuffle(list);
+        }
+      },
+      {
+        id: 'w2',
+        num: 2,
+        title: 'Two-Step Temple',
+        subtitle: 'Undo addition/subtraction + word problems',
+        example: '3x − 4 = 11',
+        color: 'from-indigo-500 to-purple-600',
+        badgeId: 'b_w2',
+        questionsCount: 6,
+        generator: () => {
+          const list = [];
+          for (let i = 0; i < 4; i++) list.push(genTwoStep());
+          list.push(genTwoStepWordProblem());
+          list.push(genTwoStepWordProblem());
+          return shuffle(list);
+        }
+      },
+      {
+        id: 'w3',
+        num: 3,
+        title: 'Distribute & Conquer',
+        subtitle: 'Parentheses & variables on both sides',
+        example: '2(x + 3) = x + 10',
+        color: 'from-purple-500 to-pink-600',
+        badgeId: 'b_w3',
+        questionsCount: 6,
+        generator: () => {
+          const list = [];
+          for (let i = 0; i < 5; i++) list.push(genAdvanced());
+          list.push(genTwoStepWordProblem());
+          return shuffle(list);
+        }
+      },
+      {
+        id: 'w4',
+        num: 4,
+        title: 'Slope-Intercept Peak',
+        subtitle: 'Interactive graphing with y = mx + b',
+        example: 'y = 2x − 1',
+        color: 'from-emerald-500 to-teal-600',
+        badgeId: 'b_w4',
+        questionsCount: 5,
+        generator: () => {
+          const list = [];
+          for (let i = 0; i < 5; i++) list.push(genGraphQuestion());
+          return list;
+        }
+      },
+      {
+        id: 'w5',
+        num: 5,
+        title: 'Writing Linear Equations',
+        subtitle: 'Point-slope, 2 points, intercepts, parallel/perp & word problems',
+        example: 'y − y₁ = m(x − x₁)',
+        color: 'from-cyan-500 to-blue-600',
+        badgeId: 'b_w5',
+        questionsCount: 8,
+        isNew: true,
+        generator: () => {
+          const core = shuffle(WORLD5_BANK).slice(0, 5);
+          core.push(genPointSlopeRandom());
+          core.push(genLinearWordModel());
+          core.push(genLinearWordModel());
+          return shuffle(core);
         }
       }
-      return list;
+    ];
+
+    const BADGES = [
+      { id: 'b_w1', name: 'Outpost Scout', desc: 'Complete World 1: One-Step Outpost', icon: 'shield-check' },
+      { id: 'b_w2', name: 'Temple Tactician', desc: 'Complete World 2: Two-Step Temple', icon: 'compass' },
+      { id: 'b_w3', name: 'Balance Master', desc: 'Complete World 3: Distribute & Conquer', icon: 'scale' },
+      { id: 'b_w4', name: 'Slope Summit', desc: 'Complete World 4: Slope-Intercept Peak', icon: 'trending-up' },
+      { id: 'b_w5', name: 'Line Architect', desc: 'Complete World 5: Writing Linear Equations', icon: 'pen-tool' },
+      { id: 'b_streak', name: 'Hot Streak!', desc: 'Get 5 correct answers in a row', icon: 'flame' }
+    ];
+
+    const RANKS = [
+      'Apprentice Solver',
+      'Equation Explorer',
+      'Variable Whisperer',
+      'Slope Strategist',
+      'Line Architect',
+      'Algebra Champion'
+    ];
+
+    let profile = {
+      xp: 0,
+      level: 1,
+      bestStreak: 0,
+      completedWorlds: [],
+      badges: [],
+      skillStats: {},
+      history: []
+    };
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem('linear_quest_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          profile = {
+            xp: 0,
+            level: 1,
+            bestStreak: 0,
+            completedWorlds: [],
+            badges: [],
+            skillStats: {},
+            history: [],
+            ...parsed
+          };
+          const legacyWorldSkills = {
+            w1: ['One-Step Equations', 'Word Problems'],
+            w2: ['Two-Step Equations', 'Word Problems'],
+            w3: ['Distribute & Both Sides', 'Word Problems'],
+            w4: ['Graphing y = mx + b'],
+            w5: ['Point-Slope', 'Given Two Points', 'Horizontal & Vertical', 'Intercepts', 'Parallel & Perpendicular', 'Word Problems']
+          };
+          (profile.completedWorlds || []).forEach((wid) => {
+            const skills = legacyWorldSkills[wid] || [];
+            skills.forEach((sk) => {
+              if (!profile.skillStats[sk]) {
+                profile.skillStats[sk] = { attempted: 0, correct: 0, hints: 0, legacyCompleted: true };
+              }
+            });
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem('linear_quest_v1', JSON.stringify(profile));
+      } catch (e) {}
+    }
+
+    function getSkillAcc(skill) {
+      const st = profile.skillStats[skill];
+      if (!st || st.attempted === 0) return null;
+      return Math.round((st.correct / st.attempted) * 100);
+    }
+
+    function getWeakestSkills() {
+      return Object.entries(profile.skillStats)
+        .filter(([, st]) => st.attempted >= 1)
+        .map(([skill, st]) => ({ skill, acc: Math.round((st.correct / st.attempted) * 100), attempted: st.attempted }))
+        .filter((x) => x.acc < 75)
+        .sort((a, b) => a.acc - b.acc);
+    }
+
+    // Active Session State
+    let session = {
+      mode: 'w1',
+      practice: false,
+      questions: [],
+      index: 0,
+      hearts: 3,
+      streak: 0,
+      maxSessionStreak: 0,
+      correctCount: 0,
+      attemptedCount: 0,
+      xpEarned: 0,
+      bonusRepsAdded: 0,
+      usedHintOnCurrent: false,
+      answeredCurrent: false,
+      selectedMcOption: null,
+      sessionSkills: {},
+      timerId: null,
+      timeLeft: 60,
+      scratch: null
+    };
+
+    function buildQuestionSet(mode) {
+      const mod = MODULE_REGISTRY.find((m) => m.id === mode);
+      if (mod) return mod.generator();
+
+      if (mode === 'targeted') {
+        const weak = getWeakestSkills().map((w) => w.skill);
+        const pool = weak.length > 0 ? weak : ['Point-Slope', 'Given Two Points', 'Parallel & Perpendicular', 'Word Problems'];
+        const list = [];
+        for (let i = 0; i < 4; i++) {
+          const sk = pool[i % pool.length];
+          const gen = SKILL_GENERATORS[sk] || genPointSlopeRandom;
+          list.push(gen());
+        }
+        list.push(genLinearWordModel());
+        list.push(genTwoStepWordProblem());
+        return shuffle(list);
+      }
+
+      if (mode === 'blitz') {
+        const list = [];
+        for (let i = 0; i < 30; i++) {
+          const r = Math.random();
+          list.push(r < 0.35 ? genOneStep() : r < 0.7 ? genTwoStep() : r < 0.9 ? genAdvanced() : genTwoStepWordProblem());
+        }
+        return list;
+      }
+      return [];
     }
 
     // --- DOM Elements ---
@@ -961,6 +1257,27 @@
       rankLabel: document.getElementById('rankLabel'),
       streakNum: document.getElementById('streakNum'),
       badgeCount: document.getElementById('badgeCount'),
+      focusBanner: document.getElementById('focusBanner'),
+      focusBannerText: document.getElementById('focusBannerText'),
+      focusPracticeBtn: document.getElementById('focusPracticeBtn'),
+      startTargetedBtn: document.getElementById('startTargetedBtn'),
+      reportBtn: document.getElementById('reportBtn'),
+      reportModal: document.getElementById('reportModal'),
+      closeReportBtn: document.getElementById('closeReportBtn'),
+      tabStudentBtn: document.getElementById('tabStudentBtn'),
+      tabParentBtn: document.getElementById('tabParentBtn'),
+      reportStudentView: document.getElementById('reportStudentView'),
+      reportParentView: document.getElementById('reportParentView'),
+      studentSkillBars: document.getElementById('studentSkillBars'),
+      parentTotalSolved: document.getElementById('parentTotalSolved'),
+      parentOverallAcc: document.getElementById('parentOverallAcc'),
+      parentBestStreak: document.getElementById('parentBestStreak'),
+      parentStrugglesList: document.getElementById('parentStrugglesList'),
+      parentStrengthsList: document.getElementById('parentStrengthsList'),
+      parentHistoryList: document.getElementById('parentHistoryList'),
+      copyReportBtn: document.getElementById('copyReportBtn'),
+      copyReportLabel: document.getElementById('copyReportLabel'),
+      reportTargetedBtn: document.getElementById('reportTargetedBtn'),
       formulasBtn: document.getElementById('formulasBtn'),
       formulasModal: document.getElementById('formulasModal'),
       closeFormulasBtn: document.getElementById('closeFormulasBtn'),
@@ -976,11 +1293,13 @@
       backToMapBtn: document.getElementById('backToMapBtn'),
       startBlitzBtn: document.getElementById('startBlitzBtn'),
       modeTitleBadge: document.getElementById('modeTitleBadge'),
+      bonusRepBadge: document.getElementById('bonusRepBadge'),
       progressPill: document.getElementById('progressPill'),
       statusRight: document.getElementById('statusRight'),
       questionCard: document.getElementById('questionCard'),
       promptLabel: document.getElementById('promptLabel'),
       algebraDisplay: document.getElementById('algebraDisplay'),
+      algebraStoryText: document.getElementById('algebraStoryText'),
       equationText: document.getElementById('equationText'),
       writingDisplay: document.getElementById('writingDisplay'),
       writingTag: document.getElementById('writingTag'),
@@ -1026,7 +1345,9 @@
       sumAccuracy: document.getElementById('sumAccuracy'),
       sumXp: document.getElementById('sumXp'),
       sumStreak: document.getElementById('sumStreak'),
+      summarySkillsList: document.getElementById('summarySkillsList'),
       summaryRetryBtn: document.getElementById('summaryRetryBtn'),
+      summaryReportBtn: document.getElementById('summaryReportBtn'),
       summaryMapBtn: document.getElementById('summaryMapBtn')
     };
 
@@ -1041,11 +1362,19 @@
       el.rankLabel.textContent = RANKS[Math.min(lvl - 1, RANKS.length - 1)];
       el.streakNum.textContent = session.streak;
       el.badgeCount.textContent = `${profile.badges.length}/${BADGES.length}`;
+
+      const weak = getWeakestSkills();
+      if (weak.length > 0) {
+        el.focusBanner.classList.remove('hidden');
+        el.focusBannerText.textContent = `${weak[0].skill} is at ${weak[0].acc}% accuracy — do a quick Smart Review to level it up!`;
+      } else {
+        el.focusBanner.classList.add('hidden');
+      }
     }
 
     function renderWorlds() {
       el.worldsGrid.innerHTML = '';
-      WORLDS.forEach((w) => {
+      MODULE_REGISTRY.forEach((w) => {
         const done = profile.completedWorlds.includes(w.id);
         const card = document.createElement('button');
         card.type = 'button';
@@ -1093,6 +1422,77 @@
         `;
         el.badgesList.appendChild(row);
       });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderReportModal() {
+      const allSkills = Object.keys(SKILL_GENERATORS);
+      el.studentSkillBars.innerHTML = '';
+
+      let totalAttempted = 0;
+      let totalCorrect = 0;
+      const struggles = [];
+      const strengths = [];
+
+      allSkills.forEach((sk) => {
+        const st = profile.skillStats[sk] || { attempted: 0, correct: 0, hints: 0 };
+        totalAttempted += st.attempted;
+        totalCorrect += st.correct;
+        const acc = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : null;
+        const isLegacyOnly = acc === null && !!st.legacyCompleted;
+
+        let tier = 'Unexplored';
+        let barColor = 'bg-slate-600';
+        if (acc !== null) {
+          if (acc >= 85 && st.attempted >= 3) { tier = 'Gold Master'; barColor = 'bg-amber-400'; }
+          else if (acc >= 75) { tier = 'Silver'; barColor = 'bg-emerald-400'; }
+          else { tier = 'Building'; barColor = 'bg-rose-400'; }
+
+          if (acc < 75) struggles.push({ skill: sk, acc, attempted: st.attempted });
+          else if (acc >= 80) strengths.push({ skill: sk, acc, attempted: st.attempted });
+        }
+
+        const statusLabel = acc !== null
+          ? `${acc}% (${st.correct}/${st.attempted}) · ${tier}`
+          : isLegacyOnly
+          ? 'Completed before update'
+          : 'Not tried yet';
+        const statusClass = acc !== null
+          ? (acc < 75 ? 'text-rose-300' : 'text-emerald-300')
+          : isLegacyOnly
+          ? 'text-indigo-300'
+          : 'text-slate-500';
+
+        const item = document.createElement('div');
+        item.className = 'bg-slate-900/80 p-3 rounded-xl border border-slate-700/60 space-y-1.5';
+        item.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white">${sk}</span>
+            <span class="font-semibold ${statusClass}">${statusLabel}</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} transition-all" style="width: ${acc === null ? 0 : acc}%"></div>
+          </div>
+        `;
+        el.studentSkillBars.appendChild(item);
+      });
+
+      el.parentTotalSolved.textContent = totalCorrect;
+      el.parentOverallAcc.textContent = totalAttempted > 0 ? `${Math.round((totalCorrect / totalAttempted) * 100)}%` : '--%';
+      el.parentBestStreak.textContent = profile.bestStreak;
+
+      el.parentStrugglesList.innerHTML = struggles.length
+        ? struggles.map((s) => `<li>• <strong>${s.skill}</strong>: ${s.acc}% (${s.attempted} tries)</li>`).join('')
+        : '<li class="text-slate-400">No struggle areas flagged yet!</li>';
+
+      el.parentStrengthsList.innerHTML = strengths.length
+        ? strengths.map((s) => `<li>• <strong>${s.skill}</strong>: ${s.acc}% (${s.attempted} tries)</li>`).join('')
+        : '<li class="text-slate-400">Complete a quest to see strengths!</li>';
+
+      el.parentHistoryList.innerHTML = profile.history.length
+        ? profile.history.slice(0, 5).map((h) => `<div class="flex justify-between"><span>${h.title}</span><span class="font-mono-math text-slate-400">${h.accuracy}% · +${h.xp} XP</span></div>`).join('')
+        : '<p class="text-slate-400">No completed sessions yet.</p>';
+
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1270,7 +1670,7 @@
       session = {
         mode,
         practice: el.practiceModeCheckbox.checked,
-        questions: buildQuestionSet(mode),
+        questions: buildQuestionSet(mode).map((q) => ({ ...q, bonusQueued: false })),
         index: 0,
         hearts: 3,
         streak: 0,
@@ -1278,16 +1678,22 @@
         correctCount: 0,
         attemptedCount: 0,
         xpEarned: 0,
+        bonusRepsAdded: 0,
+        usedHintOnCurrent: false,
         answeredCurrent: false,
         selectedMcOption: null,
+        sessionSkills: {},
         timerId: null,
         timeLeft: 60,
         scratch: null
       };
 
-      const world = WORLDS.find((w) => w.id === mode);
-      el.modeTitleBadge.textContent = world ? `World ${world.num}: ${world.title}` : '60s Blitz Mode';
-      el.arenaNotesBtn.classList.toggle('hidden', mode !== 'w5');
+      const world = MODULE_REGISTRY.find((w) => w.id === mode);
+      el.modeTitleBadge.textContent = world
+        ? `World ${world.num}: ${world.title}`
+        : mode === 'targeted'
+        ? 'Smart Review'
+        : '60s Blitz Mode';
 
       if (mode === 'blitz') {
         session.timerId = setInterval(() => {
@@ -1306,6 +1712,7 @@
 
     function hideAllQuestionInputs() {
       el.algebraDisplay.classList.add('hidden');
+      el.algebraStoryText.classList.add('hidden');
       el.writingDisplay.classList.add('hidden');
       el.graphDisplay.classList.add('hidden');
       el.balanceHelperWrap.classList.add('hidden');
@@ -1322,13 +1729,14 @@
         return;
       }
       session.answeredCurrent = false;
+      session.usedHintOnCurrent = false;
       session.selectedMcOption = null;
       el.feedbackBanner.classList.add('hidden');
       el.nextQuestionBtn.classList.add('hidden');
       el.hintBox.classList.add('hidden');
       el.submitBtn.disabled = false;
       el.submitBtn.classList.remove('opacity-50');
-      el.submitBtn.classList.remove('hidden');
+      el.bonusRepBadge.classList.toggle('hidden', !q.isBonusRep);
 
       el.progressPill.textContent = session.mode === 'blitz'
         ? `Solved: ${session.correctCount}`
@@ -1338,8 +1746,12 @@
       hideAllQuestionInputs();
 
       if (q.type === 'algebra') {
-        el.promptLabel.textContent = 'Solve for x';
+        el.promptLabel.textContent = q.story ? 'Word Problem — Solve for x' : `Solve for x · ${q.skill}`;
         el.algebraDisplay.classList.remove('hidden');
+        if (q.story) {
+          el.algebraStoryText.textContent = q.story;
+          el.algebraStoryText.classList.remove('hidden');
+        }
         el.algebraInputWrap.classList.remove('hidden');
         el.balanceHelperWrap.classList.remove('hidden');
         el.balancePanel.classList.add('hidden');
@@ -1364,8 +1776,7 @@
         el.interceptValLabel.textContent = '0';
         drawGraph(q.m, q.b, 1, 0, true);
       } else {
-        // World 5 question types
-        el.promptLabel.textContent = 'Unit 2: Writing Linear Equations';
+        el.promptLabel.textContent = q.skill || 'Writing Linear Equations';
         el.writingDisplay.classList.remove('hidden');
         el.writingTag.textContent = q.tag;
         el.writingQuestionText.textContent = q.prompt;
@@ -1405,6 +1816,34 @@
           });
         }
       }
+    }
+
+    function recordSkillOutcome(skill, isCorrect) {
+      if (!skill) return;
+      if (!profile.skillStats[skill]) profile.skillStats[skill] = { attempted: 0, correct: 0, hints: 0 };
+      profile.skillStats[skill].attempted += 1;
+      if (isCorrect) profile.skillStats[skill].correct += 1;
+      if (session.usedHintOnCurrent) profile.skillStats[skill].hints += 1;
+
+      if (!session.sessionSkills[skill]) session.sessionSkills[skill] = { attempted: 0, correct: 0 };
+      session.sessionSkills[skill].attempted += 1;
+      if (isCorrect) session.sessionSkills[skill].correct += 1;
+    }
+
+    function maybeQueueBonusRep(q) {
+      if (session.mode === 'blitz' || session.bonusRepsAdded >= 3 || q.bonusQueued) return false;
+      let bonusQ = null;
+      if (q.skill === 'Word Problems') {
+        bonusQ = q.type === 'algebra' ? genTwoStepWordProblem() : genLinearWordModel();
+      } else {
+        const gen = SKILL_GENERATORS[q.skill];
+        if (!gen) return false;
+        bonusQ = gen();
+      }
+      q.bonusQueued = true;
+      session.questions.splice(session.index + 1, 0, { ...bonusQ, isBonusRep: true });
+      session.bonusRepsAdded += 1;
+      return true;
     }
 
     function handleAnswerSubmit(e) {
@@ -1470,6 +1909,7 @@
       }
 
       session.attemptedCount += 1;
+      recordSkillOutcome(q.skill, isCorrect);
 
       if (isCorrect) {
         AudioEngine.playCorrect();
@@ -1479,8 +1919,9 @@
         if (session.streak > session.maxSessionStreak) session.maxSessionStreak = session.streak;
         if (session.streak > profile.bestStreak) profile.bestStreak = session.streak;
 
+        const baseXp = q.isBonusRep ? 30 : 20;
         const multiplier = session.streak >= 3 ? 2 : 1;
-        const gained = 20 * multiplier;
+        const gained = baseXp * multiplier;
         session.xpEarned += gained;
         profile.xp += gained;
 
@@ -1509,7 +1950,18 @@
       } else {
         AudioEngine.playWrong();
         session.streak = 0;
+
+        let queuedBonus = false;
+        if (!q.isBonusRep) {
+          queuedBonus = maybeQueueBonusRep(q);
+        }
+        if (q.hint) {
+          el.hintText.textContent = q.hint;
+          el.hintBox.classList.remove('hidden');
+        }
+        saveProfile();
         renderHUD();
+
         el.questionCard.classList.add('animate-shake');
         setTimeout(() => el.questionCard.classList.remove('animate-shake'), 360);
 
@@ -1528,9 +1980,9 @@
           el.submitBtn.classList.add('opacity-50');
           setTimeout(() => finishSession(false), 1600);
         } else {
-          el.feedbackText.textContent = session.mode === 'blitz'
-            ? `Not quite! Try again or check your sign.`
-            : `Not quite! Try again — tap Hint if you need a nudge.`;
+          el.feedbackText.textContent = queuedBonus
+            ? `Not quite! Check the hint below — we also added a +30 XP Power-Up Rep next!`
+            : `Not quite! Check the hint below and try again.`;
         }
       }
 
@@ -1546,27 +1998,48 @@
         ? Math.round((session.correctCount / session.attemptedCount) * 100)
         : 0;
 
+      const world = MODULE_REGISTRY.find((w) => w.id === session.mode);
+      const title = world ? world.title : session.mode === 'targeted' ? 'Smart Review' : '60s Blitz';
+
+      profile.history.unshift({
+        title,
+        accuracy: acc,
+        xp: session.xpEarned,
+        date: new Date().toLocaleDateString()
+      });
+      if (profile.history.length > 20) profile.history.pop();
+
       if (won) {
         AudioEngine.playWin();
         if (window.confetti) {
           confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
         }
-        const world = WORLDS.find((w) => w.id === session.mode);
         if (world) {
           if (!profile.completedWorlds.includes(world.id)) profile.completedWorlds.push(world.id);
           if (!profile.badges.includes(world.badgeId)) profile.badges.push(world.badgeId);
-          saveProfile();
         }
         el.summaryTitle.textContent = session.mode === 'blitz' ? 'Time Up — Great Run!' : 'Quest Complete!';
-        el.summarySubtitle.textContent = 'You crushed those linear equations!';
+        el.summarySubtitle.textContent = session.bonusRepsAdded > 0
+          ? `You powered through ${session.bonusRepsAdded} extra mastery rep(s)!`
+          : 'You crushed those linear equations!';
       } else {
         el.summaryTitle.textContent = 'Out of Hearts!';
-        el.summarySubtitle.textContent = 'Good effort! Try Zen Practice Mode or jump right back in.';
+        el.summarySubtitle.textContent = 'Good effort! Try Zen Practice Mode or Smart Review to build confidence.';
       }
+
+      saveProfile();
 
       el.sumAccuracy.textContent = `${acc}%`;
       el.sumXp.textContent = `+${session.xpEarned}`;
       el.sumStreak.textContent = session.maxSessionStreak;
+
+      el.summarySkillsList.innerHTML = Object.entries(session.sessionSkills)
+        .map(([sk, st]) => {
+          const skAcc = Math.round((st.correct / st.attempted) * 100);
+          return `<div class="flex justify-between"><span>${sk}</span><span class="font-bold ${skAcc < 75 ? 'text-rose-300' : 'text-emerald-300'}">${skAcc}% (${st.correct}/${st.attempted})</span></div>`;
+        })
+        .join('') || '<p class="text-slate-400">No questions completed.</p>';
+
       renderHUD();
       renderWorlds();
     }
@@ -1582,17 +2055,64 @@
     el.arenaNotesBtn.addEventListener('click', () => el.formulasModal.classList.remove('hidden'));
     el.closeFormulasBtn.addEventListener('click', () => el.formulasModal.classList.add('hidden'));
 
+    el.reportBtn.addEventListener('click', () => {
+      renderReportModal();
+      el.reportModal.classList.remove('hidden');
+    });
+    el.summaryReportBtn.addEventListener('click', () => {
+      renderReportModal();
+      el.reportModal.classList.remove('hidden');
+    });
+    el.closeReportBtn.addEventListener('click', () => el.reportModal.classList.add('hidden'));
+
+    el.tabStudentBtn.addEventListener('click', () => {
+      el.reportStudentView.classList.remove('hidden');
+      el.reportParentView.classList.add('hidden');
+      el.tabStudentBtn.classList.add('bg-indigo-600', 'text-white');
+      el.tabStudentBtn.classList.remove('text-slate-300');
+      el.tabParentBtn.classList.remove('bg-indigo-600', 'text-white');
+      el.tabParentBtn.classList.add('text-slate-300');
+    });
+
+    el.tabParentBtn.addEventListener('click', () => {
+      el.reportStudentView.classList.add('hidden');
+      el.reportParentView.classList.remove('hidden');
+      el.tabParentBtn.classList.add('bg-indigo-600', 'text-white');
+      el.tabParentBtn.classList.remove('text-slate-300');
+      el.tabStudentBtn.classList.remove('bg-indigo-600', 'text-white');
+      el.tabStudentBtn.classList.add('text-slate-300');
+    });
+
+    el.copyReportBtn.addEventListener('click', () => {
+      const weak = getWeakestSkills().map((w) => `${w.skill} (${w.acc}%)`).join(', ') || 'None';
+      const summary = `Linear Quest Progress Report\nLevel: ${profile.level} (${profile.xp} XP) | Best Streak: ${profile.bestStreak}\nTotal Solved: ${el.parentTotalSolved.textContent} | Overall Accuracy: ${el.parentOverallAcc.textContent}\nNeeds Extra Practice: ${weak}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      el.copyReportLabel.textContent = 'Copied!';
+      setTimeout(() => { el.copyReportLabel.textContent = 'Copy Parent Report'; }, 1800);
+    });
+
+    el.reportTargetedBtn.addEventListener('click', () => {
+      el.reportModal.classList.add('hidden');
+      startSession('targeted');
+    });
+
     el.badgesBtn.addEventListener('click', () => {
       renderBadgesModal();
       el.badgesModal.classList.remove('hidden');
     });
-
-    el.closeBadgesBtn.addEventListener('click', () => {
-      el.badgesModal.classList.add('hidden');
-    });
+    el.closeBadgesBtn.addEventListener('click', () => el.badgesModal.classList.add('hidden'));
 
     el.resetProgressBtn.addEventListener('click', () => {
-      profile = { xp: 0, level: 1, bestStreak: 0, completedWorlds: [], badges: [] };
+      profile = { xp: 0, level: 1, bestStreak: 0, completedWorlds: [], badges: [], skillStats: {}, history: [] };
       saveProfile();
       renderHUD();
       renderWorlds();
@@ -1603,17 +2123,19 @@
       clearTimer();
       showView('home');
     });
-
     el.backToMapBtn.addEventListener('click', () => {
       clearTimer();
       showView('home');
     });
 
     el.startBlitzBtn.addEventListener('click', () => startSession('blitz'));
+    el.startTargetedBtn.addEventListener('click', () => startSession('targeted'));
+    el.focusPracticeBtn.addEventListener('click', () => startSession('targeted'));
 
     el.hintBtn.addEventListener('click', () => {
       const q = session.questions[session.index];
       if (!q) return;
+      session.usedHintOnCurrent = true;
       el.hintText.textContent = q.hint;
       el.hintBox.classList.remove('hidden');
     });
